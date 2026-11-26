@@ -1,11 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="vi">
-<head><title>Kích hoạt tài khoản</title></head>
-<body>
+<c:set var="pageTitle" value="Kích hoạt tài khoản" />
+<%@ include file="/views/inc/head.jspf" %>
 
 <div class="auth-wrap">
     <div class="auth-card">
@@ -16,7 +13,7 @@
         </p>
 
         <c:if test="${not empty error}">
-            <div class="alert alert-error" role="alert">${fn:escapeXml(error)}</div>
+            <div class="alert alert-error">${fn:escapeXml(error)}</div>
         </c:if>
 
         <c:if test="${not mailConfigured}">
@@ -32,7 +29,7 @@
 
             <div class="field">
                 <label for="otp">Mã xác nhận</label>
-                <input type="text" id="otp" name="otp" class="otp-input" autocomplete="one-time-code"
+                <input type="text" id="otp" name="otp" class="otp-input"
                        inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
                        placeholder="000000" autofocus required>
                 <div class="hint">Mã có hiệu lực 5 phút.</div>
@@ -54,5 +51,4 @@
     </div>
 </div>
 
-</body>
-</html>
+<%@ include file="/views/inc/foot.jspf" %>

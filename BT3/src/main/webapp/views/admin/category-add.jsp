@@ -4,9 +4,29 @@
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <!DOCTYPE html>
 <html lang="vi">
-<head><title>Thêm Category - LTWeb</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thêm Category - BT3 JPA</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
 <body>
-<div class="card">
+
+<div class="topbar">
+    <div class="brand">
+        <span class="logo">JPA</span>
+        <span>Quản lý Category
+            <small>BT3 · Hibernate 7 · Jakarta EE</small>
+        </span>
+    </div>
+    <nav>
+        <a href="${ctx}/admin/categories">Danh sách</a>
+        <a class="active" href="${ctx}/admin/category/add">Thêm mới</a>
+    </nav>
+</div>
+
+<div class="wrap">
+    <div class="card">
         <div class="card-head">
             <div>
                 <h1>Thêm Category</h1>
@@ -17,7 +37,7 @@
 
         <div class="card-body">
             <c:if test="${not empty error}">
-                <div class="alert alert-error" role="alert">${fn:escapeXml(error)}</div>
+                <div class="alert alert-error">${fn:escapeXml(error)}</div>
             </c:if>
 
             <%-- enctype multipart/form-data bat buoc phai co de upload file --%>
@@ -32,7 +52,7 @@
 
                 <div class="field">
                     <label for="images">Link images</label>
-                    <input type="text" id="images" name="images" maxlength="500"
+                    <input type="text" id="images" name="images"
                            value="${fn:escapeXml(images)}" placeholder="https://... (có thể bỏ trống)">
                     <div class="hint">Dán link ảnh online, hoặc upload file ở ô bên dưới.</div>
                 </div>
@@ -67,5 +87,7 @@
             </form>
         </div>
     </div>
+</div>
+
 </body>
 </html>

@@ -8,7 +8,7 @@
         persistence-unit name PHAI trung voi ten truyen vao
         Persistence.createEntityManagerFactory(...) trong JpaConfig.
     -->
-    <persistence-unit name="ltweb-bt3" transaction-type="RESOURCE_LOCAL">
+    <persistence-unit name="jpa-hibernate-mysql" transaction-type="RESOURCE_LOCAL">
 
         <!-- Khai bao tuong minh cac entity (khong phu thuoc viec scan classpath) -->
         <class>vn.edu.hcmute.entity.Category</class>
@@ -18,6 +18,10 @@
         <properties>
             <property name="jakarta.persistence.jdbc.driver"
                       value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true;databaseName=webst2"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value="1234567@a$"/>
 
             <!-- Hibernate -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>

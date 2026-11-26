@@ -1,11 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="vi">
-<head><title>Sửa video</title></head>
-<body>
+<c:set var="pageTitle" value="Sửa video" />
+<%@ include file="/views/inc/head.jspf" %>
 
 <div class="card">
     <div class="card-head">
@@ -18,7 +15,7 @@
 
     <div class="card-body">
         <c:if test="${not empty error}">
-            <div class="alert alert-error" role="alert">${fn:escapeXml(error)}</div>
+            <div class="alert alert-error">${fn:escapeXml(error)}</div>
         </c:if>
 
         <form action="${ctx}/video/update" method="post" enctype="multipart/form-data">
@@ -37,7 +34,7 @@
 
             <div class="field">
                 <label for="videoUrl">Link video (YouTube hoặc .mp4)</label>
-                <input type="text" id="videoUrl" name="videoUrl" maxlength="500" value="${fn:escapeXml(submittedVideoUrl != null ? submittedVideoUrl : video.videoUrl)}">
+                <input type="text" id="videoUrl" name="videoUrl" value="${fn:escapeXml(video.videoUrl)}">
                 <div class="hint">
                     <c:choose>
                         <c:when test="${video.uploaded}">Đang dùng file upload: <code>${fn:escapeXml(video.videoUrl)}</code></c:when>
@@ -54,7 +51,7 @@
 
             <div class="field">
                 <label for="poster">Link ảnh poster</label>
-                <input type="text" id="poster" name="poster" maxlength="500" value="${fn:escapeXml(submittedPoster != null ? submittedPoster : video.poster)}">
+                <input type="text" id="poster" name="poster" value="${fn:escapeXml(video.poster)}">
             </div>
 
             <div class="field">
@@ -67,7 +64,7 @@
                         <img class="thumb-lg" src="${video.poster}" alt="poster">
                     </c:when>
                     <c:otherwise>
-                        <img class="thumb-lg" src="${ctx}/media?fname=${fn:escapeXml(video.poster)}" alt="poster">
+                        <img class="thumb-lg" src="${ctx}/media?fname=${video.poster}" alt="poster">
                     </c:otherwise>
                 </c:choose>
             </div>
@@ -114,5 +111,4 @@
     </div>
 </div>
 
-</body>
-</html>
+<%@ include file="/views/inc/foot.jspf" %>

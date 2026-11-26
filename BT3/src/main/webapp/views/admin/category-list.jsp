@@ -4,9 +4,29 @@
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <!DOCTYPE html>
 <html lang="vi">
-<head><title>Danh sách Category - LTWeb</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danh sách Category - BT3 JPA</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
 <body>
-<div class="card">
+
+<div class="topbar">
+    <div class="brand">
+        <span class="logo">JPA</span>
+        <span>Quản lý Category
+            <small>BT3 · Hibernate 7 · Jakarta EE</small>
+        </span>
+    </div>
+    <nav>
+        <a class="active" href="${ctx}/admin/categories">Danh sách</a>
+        <a href="${ctx}/admin/category/add">Thêm mới</a>
+    </nav>
+</div>
+
+<div class="wrap">
+    <div class="card">
 
         <div class="card-head">
             <div>
@@ -34,6 +54,17 @@
             </div>
         </div>
 
+        <%-- Thong bao flash (hien 1 lan sau khi redirect) --%>
+        <c:if test="${not empty sessionScope.flashMsg}">
+            <div style="padding:18px 22px 0">
+                <div class="alert ${sessionScope.flashType == 'success' ? 'alert-success' : 'alert-error'}">
+                    ${fn:escapeXml(sessionScope.flashMsg)}
+                </div>
+            </div>
+            <c:remove var="flashMsg" scope="session" />
+            <c:remove var="flashType" scope="session" />
+        </c:if>
+
         <c:choose>
             <c:when test="${empty listcate}">
                 <div class="empty">Chưa có danh mục nào. Bấm <strong>+ Thêm danh mục</strong> để bắt đầu.</div>
@@ -58,15 +89,15 @@
                                 <c:choose>
                                     <c:when test="${empty cate.images}">
                                         <c:url value="/image?fname=avatar.png" var="imgUrl" />
-                                        <img class="thumb" src="${fn:escapeXml(imgUrl)}" alt="no image">
+                                        <img class="thumb" src="${imgUrl}" alt="no image">
                                     </c:when>
                                     <c:when test="${fn:startsWith(cate.images, 'http')}">
                                         <c:url value="${cate.images}" var="imgUrl" />
-                                        <img class="thumb" src="${fn:escapeXml(imgUrl)}" alt="${fn:escapeXml(cate.categoryname)}">
+                                        <img class="thumb" src="${imgUrl}" alt="${fn:escapeXml(cate.categoryname)}">
                                     </c:when>
                                     <c:otherwise>
                                         <c:url value="/image?fname=${cate.images}" var="imgUrl" />
-                                        <img class="thumb" src="${fn:escapeXml(imgUrl)}" alt="${fn:escapeXml(cate.categoryname)}">
+                                        <img class="thumb" src="${imgUrl}" alt="${fn:escapeXml(cate.categoryname)}">
                                     </c:otherwise>
                                 </c:choose>
                             </td>
@@ -92,7 +123,7 @@
                                    href="${ctx}/admin/category/edit?id=${cate.categoryid}">Sửa</a>
                                 <a class="btn btn-danger btn-sm"
                                    href="${ctx}/admin/category/delete?id=${cate.categoryid}"
-                                   onclick="return confirm('Xóa danh mục này?');">Xóa</a>
+                                   onclick="return confirm('Xóa danh mục &quot;${fn:escapeXml(cate.categoryname)}&quot; ?');">Xóa</a>
                             </td>
                         </tr>
                     </c:forEach>
@@ -128,5 +159,7 @@
         </c:if>
 
     </div>
+</div>
+
 </body>
 </html>

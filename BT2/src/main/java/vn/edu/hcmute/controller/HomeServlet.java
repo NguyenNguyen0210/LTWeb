@@ -1,27 +1,32 @@
 package vn.edu.hcmute.controller;
 
-import java.io.IOException;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.dao.IVideoDao;
-import vn.edu.hcmute.dao.VideoDao;
-import vn.edu.hcmute.util.Constants;
+import jakarta.servlet.http.HttpSession;
 
-/** Trang chu: 10 video moi nhat. */
-@WebServlet("/home")
+import java.io.IOException;
+
+/**
+ * URL "/home": trang chu danh cho nguoi da dang nhap.
+ * Neu chua dang nhap (khong co session) thi day nguoc ve /login.
+ */
+@WebServlet(name = "HomeServlet", urlPatterns = {"/home"})
 public class HomeServlet extends HttpServlet {
 
-    private static final long serialVersionUID = 1L;
-
-    private final IVideoDao videoDao = new VideoDao();
-
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.setAttribute("latestVideos", videoDao.findLatest(Constants.HOME_VIDEO_LIMIT));
-        req.getRequestDispatcher("/views/home.jsp").forward(req, resp);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("user") == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        request.getRequestDispatcher("/views/index.jsp").forward(request, response);
     }
 }

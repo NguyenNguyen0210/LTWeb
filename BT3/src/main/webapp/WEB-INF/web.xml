@@ -4,18 +4,7 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
          version="6.1">
 
-    <display-name>LTWeb - BT3 - SiteMesh</display-name>
-
-    <filter>
-        <filter-name>sitemesh</filter-name>
-        <filter-class>org.sitemesh.config.ConfigurableSiteMeshFilter</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>sitemesh</filter-name>
-        <url-pattern>/*</url-pattern>
-        <dispatcher>REQUEST</dispatcher>
-        <dispatcher>ERROR</dispatcher>
-    </filter-mapping>
+    <display-name>LTWeb - BT3 - CRUD Category &amp; Video voi JPA</display-name>
 
     <!-- Moi request/response deu UTF-8 de khong loi tieng Viet -->
     <request-character-encoding>UTF-8</request-character-encoding>
@@ -35,10 +24,6 @@
 
     <session-config>
         <session-timeout>30</session-timeout>
-        <cookie-config>
-            <http-only>true</http-only>
-        </cookie-config>
-        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
     <welcome-file-list>

@@ -1,21 +1,22 @@
 package vn.edu.hcmute.controller;
 
-import java.io.IOException;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/** Vao http://localhost:8080/bt2/ -> nhay ve trang chu. */
-@WebServlet(urlPatterns = { "", "/index" })
+import java.io.IOException;
+
+/**
+ * URL "/" -> hien thi trang chu index.jsp.
+ */
+@WebServlet(name = "IndexServlet", urlPatterns = {"/"})
 public class IndexServlet extends HttpServlet {
 
-    private static final long serialVersionUID = 1L;
-
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        resp.sendRedirect(req.getContextPath() + "/home");
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.getRequestDispatcher("/views/index.jsp").forward(request, response);
     }
 }

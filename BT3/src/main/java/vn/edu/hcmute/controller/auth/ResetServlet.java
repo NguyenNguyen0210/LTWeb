@@ -7,7 +7,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
 import vn.edu.hcmute.service.IUserService;
 import vn.edu.hcmute.service.MailService;
 import vn.edu.hcmute.service.UserServiceImpl;
@@ -59,6 +58,6 @@ public class ResetServlet extends HttpServlet {
         if (error != null) {
             req.setAttribute("error", error);
         }
-        View.render(req, resp, "/views/auth/reset.jsp");
+        req.getRequestDispatcher("/views/auth/reset.jsp").forward(req, resp);
     }
 }

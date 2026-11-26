@@ -1,11 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="vi">
-<head><title>Đăng nhập</title></head>
-<body>
+<c:set var="pageTitle" value="Đăng nhập" />
+<%@ include file="/views/inc/head.jspf" %>
 
 <div class="auth-wrap">
     <div class="auth-card">
@@ -13,19 +10,19 @@
         <p class="sub">Dùng email và mật khẩu đã đăng ký</p>
 
         <c:if test="${not empty error}">
-            <div class="alert alert-error" role="alert">${fn:escapeXml(error)}</div>
+            <div class="alert alert-error">${fn:escapeXml(error)}</div>
         </c:if>
 
         <form method="post" action="${ctx}/login">
             <div class="field">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" maxlength="100" value="${fn:escapeXml(email)}"
+                <input type="text" id="email" name="email" value="${fn:escapeXml(email)}"
                        placeholder="you@example.com" autocomplete="username" required>
             </div>
 
             <div class="field">
                 <label for="password">Mật khẩu</label>
-                <input type="password" id="password" name="password" maxlength="72"
+                <input type="password" id="password" name="password"
                        placeholder="••••••" autocomplete="current-password" required>
             </div>
 
@@ -39,5 +36,4 @@
     </div>
 </div>
 
-</body>
-</html>
+<%@ include file="/views/inc/foot.jspf" %>

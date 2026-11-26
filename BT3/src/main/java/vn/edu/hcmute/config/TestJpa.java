@@ -13,9 +13,9 @@ import vn.edu.hcmute.entity.Video;
  *
  * Cach chay trong VS Code / Eclipse: chuot phai > Run Java (hoac Run As > Java Application).
  * Cach chay bang terminal (sau khi da "mvn package"):
- *   java -cp "target/classes;target/bt3/WEB-INF/lib/*" vn.edu.hcmute.config.TestJpa
+ *   java -cp "target/classes;target/ltweb-bt3-category-jpa/WEB-INF/lib/*" vn.edu.hcmute.config.TestJpa
  *
- * Yeu cau: SQL Server dang chay va database webst3 da ton tai.
+ * Yeu cau: SQL Server dang chay va database webst2 da ton tai.
  */
 public class TestJpa {
 

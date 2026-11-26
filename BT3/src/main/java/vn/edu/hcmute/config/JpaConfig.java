@@ -1,7 +1,5 @@
 package vn.edu.hcmute.config;
 
-import java.util.Map;
-
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -17,7 +15,7 @@ import jakarta.persistence.Persistence;
  */
 public class JpaConfig {
 
-    private static final String PERSISTENCE_UNIT = "ltweb-bt3";
+    private static final String PERSISTENCE_UNIT = "jpa-hibernate-mysql";
 
     private static EntityManagerFactory factory;
 
@@ -26,24 +24,9 @@ public class JpaConfig {
 
     public static synchronized EntityManagerFactory getEntityManagerFactory() {
         if (factory == null || !factory.isOpen()) {
-            factory = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT, databaseProperties());
+            factory = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT);
         }
         return factory;
-    }
-
-    private static Map<String, String> databaseProperties() {
-        return Map.of(
-                "jakarta.persistence.jdbc.url", setting("LTWEB_DB_URL",
-                        "jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true;databaseName=webst3"),
-                "jakarta.persistence.jdbc.user", setting("LTWEB_DB_USER", "sa"),
-                "jakarta.persistence.jdbc.password", setting("LTWEB_DB_PASSWORD", ""),
-                "jakarta.persistence.jdbc.driver", setting("LTWEB_DB_DRIVER", "com.microsoft.sqlserver.jdbc.SQLServerDriver"),
-                "hibernate.dialect", setting("LTWEB_DB_DIALECT", "org.hibernate.dialect.SQLServerDialect"));
-    }
-
-    private static String setting(String key, String fallback) {
-        String value = System.getProperty(key, System.getenv(key));
-        return value == null || value.isBlank() ? fallback : value;
     }
 
     public static EntityManager getEntityManager() {

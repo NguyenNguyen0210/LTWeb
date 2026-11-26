@@ -7,7 +7,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
 import jakarta.servlet.http.HttpSession;
 import vn.edu.hcmute.entity.User;
 import vn.edu.hcmute.service.IUserService;
@@ -27,7 +26,7 @@ public class LoginServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/home");
             return;
         }
-        View.render(req, resp, "/views/auth/login.jsp");
+        req.getRequestDispatcher("/views/auth/login.jsp").forward(req, resp);
     }
 
     @Override
@@ -56,7 +55,7 @@ public class LoginServlet extends HttpServlet {
         } catch (RuntimeException e) {
             req.setAttribute("error", e.getMessage());
             req.setAttribute("email", email);
-            View.render(req, resp, "/views/auth/login.jsp");
+            req.getRequestDispatcher("/views/auth/login.jsp").forward(req, resp);
         }
     }
 }

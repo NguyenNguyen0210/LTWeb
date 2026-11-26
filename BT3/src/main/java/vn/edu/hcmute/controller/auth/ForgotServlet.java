@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
 import vn.edu.hcmute.service.IUserService;
 import vn.edu.hcmute.service.UserServiceImpl;
 import vn.edu.hcmute.util.Flash;
@@ -24,7 +23,7 @@ public class ForgotServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        View.render(req, resp, "/views/auth/forgot.jsp");
+        req.getRequestDispatcher("/views/auth/forgot.jsp").forward(req, resp);
     }
 
     @Override
@@ -40,7 +39,7 @@ public class ForgotServlet extends HttpServlet {
         } catch (RuntimeException e) {
             req.setAttribute("error", e.getMessage());
             req.setAttribute("email", email);
-            View.render(req, resp, "/views/auth/forgot.jsp");
+            req.getRequestDispatcher("/views/auth/forgot.jsp").forward(req, resp);
         }
     }
 }

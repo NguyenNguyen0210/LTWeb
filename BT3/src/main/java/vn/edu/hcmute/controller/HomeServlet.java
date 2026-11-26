@@ -7,9 +7,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
-import vn.edu.hcmute.service.IVideoService;
-import vn.edu.hcmute.service.VideoServiceImpl;
+import vn.edu.hcmute.dao.IVideoDao;
+import vn.edu.hcmute.dao.VideoDao;
 import vn.edu.hcmute.util.Constants;
 
 /** Trang chu: 10 video moi nhat. */
@@ -18,11 +17,11 @@ public class HomeServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private final IVideoService videoService = new VideoServiceImpl();
+    private final IVideoDao videoDao = new VideoDao();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        req.setAttribute("latestVideos", videoService.findLatest(Constants.HOME_VIDEO_LIMIT));
-        View.render(req, resp, "/views/home.jsp");
+        req.setAttribute("latestVideos", videoDao.findLatest(Constants.HOME_VIDEO_LIMIT));
+        req.getRequestDispatcher("/views/home.jsp").forward(req, resp);
     }
 }

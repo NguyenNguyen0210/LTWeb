@@ -1,14 +1,14 @@
 @echo off
 REM ============================================================
-REM  BT2 - Build + deploy len Tomcat 11 + mo trinh duyet
+REM  Build project + deploy len Tomcat 11 + mo trinh duyet
 REM  Chi can double-click file nay.
 REM ============================================================
 setlocal
 
 set "CATALINA_HOME=D:\apache-tomcat-11.0.27"
-set "APP_NAME=bt2"
+set "APP_NAME=ltweb"
 set "PROJECT_DIR=%~dp0"
-set "URL=http://localhost:8080/%APP_NAME%/admin/categories"
+set "URL=http://localhost:8080/%APP_NAME%/"
 
 cd /d "%PROJECT_DIR%"
 
@@ -45,13 +45,13 @@ if errorlevel 1 (
     timeout /t 6 /nobreak >nul
 ) else (
     echo       Tomcat dang chay - se tu dong redeploy.
-    timeout /t 6 /nobreak >nul
+    timeout /t 5 /nobreak >nul
 )
 
 echo.
 echo ============================================================
 echo   XONG! Mo trinh duyet tai: %URL%
-echo   Luu y: SQL Server phai dang chay va da chay database\init.sql
+echo   Dang nhap: admin / 123456   hoac   student / 123456
 echo ============================================================
 start "" "%URL%"
 endlocal

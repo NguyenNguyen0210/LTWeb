@@ -7,13 +7,13 @@
              (Can thiet vi bang Videos phai co them cot UserId.)
    ===================================================================== */
 
-IF DB_ID('webst3') IS NULL
+IF DB_ID('webst2') IS NULL
 BEGIN
-    CREATE DATABASE webst3;
+    CREATE DATABASE webst2;
 END
 GO
 
-USE webst3;
+USE webst2;
 GO
 
 -- ---------- Xoa bang cu theo thu tu khoa ngoai ----------
@@ -28,7 +28,6 @@ GO
 CREATE TABLE dbo.users
 (
     UserId    INT IDENTITY (1,1) NOT NULL PRIMARY KEY,
-    UserVersion BIGINT NOT NULL DEFAULT (0),
     Email     NVARCHAR(100) NOT NULL,
     Fullname  NVARCHAR(100) NULL,
     Password  NVARCHAR(100) NOT NULL,   -- chuoi BCrypt: $2a$10$...

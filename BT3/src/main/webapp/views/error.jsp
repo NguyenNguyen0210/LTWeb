@@ -6,7 +6,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Lỗi - LTWeb</title>
+    <title>Lỗi - BT3 JPA</title>
     <link rel="stylesheet" href="${ctx}/css/style.css">
 </head>
 <body>
@@ -24,10 +24,10 @@
     </p>
     <p class="muted">
         Nếu là lỗi kết nối cơ sở dữ liệu: kiểm tra SQL Server đang chạy, database
-        <strong>webst3</strong> đã tồn tại và user/mật khẩu trong
+        <strong>webst2</strong> đã tồn tại và user/mật khẩu trong
         <code>META-INF/persistence.xml</code> đúng.
     </p>
-    <a class="btn btn-primary" href="${ctx}/home">Về trang chủ</a>
+    <a class="btn btn-primary" href="${ctx}/admin/categories">Về trang danh sách</a>
 </div>
 
 </body>

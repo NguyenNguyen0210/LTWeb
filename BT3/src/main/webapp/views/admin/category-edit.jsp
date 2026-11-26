@@ -4,9 +4,29 @@
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <!DOCTYPE html>
 <html lang="vi">
-<head><title>Sửa Category - LTWeb</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sửa Category - BT3 JPA</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
 <body>
-<div class="card">
+
+<div class="topbar">
+    <div class="brand">
+        <span class="logo">JPA</span>
+        <span>Quản lý Category
+            <small>BT3 · Hibernate 7 · Jakarta EE</small>
+        </span>
+    </div>
+    <nav>
+        <a href="${ctx}/admin/categories">Danh sách</a>
+        <a href="${ctx}/admin/category/add">Thêm mới</a>
+    </nav>
+</div>
+
+<div class="wrap">
+    <div class="card">
         <div class="card-head">
             <div>
                 <h1>Sửa Category #${cate.categoryid}</h1>
@@ -17,7 +37,7 @@
 
         <div class="card-body">
             <c:if test="${not empty error}">
-                <div class="alert alert-error" role="alert">${fn:escapeXml(error)}</div>
+                <div class="alert alert-error">${fn:escapeXml(error)}</div>
             </c:if>
 
             <form action="${ctx}/admin/category/update" method="post" enctype="multipart/form-data">
@@ -26,12 +46,12 @@
                 <div class="field">
                     <label for="categoryname">Category name</label>
                     <input type="text" id="categoryname" name="categoryname" maxlength="50"
-                           value="${fn:escapeXml(categoryname != null ? categoryname : cate.categoryname)}" required>
+                           value="${fn:escapeXml(cate.categoryname)}" required>
                 </div>
 
                 <div class="field">
                     <label for="images">Link images</label>
-                    <input type="text" id="images" name="images" maxlength="500" value="${fn:escapeXml(images != null ? images : cate.images)}">
+                    <input type="text" id="images" name="images" value="${fn:escapeXml(cate.images)}">
                     <div class="hint">Sửa link trực tiếp, hoặc upload file mới ở ô bên dưới.</div>
                 </div>
 
@@ -40,15 +60,15 @@
                     <c:choose>
                         <c:when test="${empty cate.images}">
                             <c:url value="/image?fname=avatar.png" var="imgUrl" />
-                            <img class="thumb-lg" src="${fn:escapeXml(imgUrl)}" alt="no image">
+                            <img class="thumb-lg" src="${imgUrl}" alt="no image">
                         </c:when>
                         <c:when test="${fn:startsWith(cate.images, 'http')}">
                             <c:url value="${cate.images}" var="imgUrl" />
-                            <img class="thumb-lg" src="${fn:escapeXml(imgUrl)}" alt="${fn:escapeXml(cate.categoryname)}">
+                            <img class="thumb-lg" src="${imgUrl}" alt="${fn:escapeXml(cate.categoryname)}">
                         </c:when>
                         <c:otherwise>
                             <c:url value="/image?fname=${cate.images}" var="imgUrl" />
-                            <img class="thumb-lg" src="${fn:escapeXml(imgUrl)}" alt="${fn:escapeXml(cate.categoryname)}">
+                            <img class="thumb-lg" src="${imgUrl}" alt="${fn:escapeXml(cate.categoryname)}">
                         </c:otherwise>
                     </c:choose>
                 </div>
@@ -82,5 +102,7 @@
             </form>
         </div>
     </div>
+</div>
+
 </body>
 </html>

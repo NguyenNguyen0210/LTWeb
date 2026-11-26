@@ -7,7 +7,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
 import vn.edu.hcmute.entity.User;
 import vn.edu.hcmute.service.IUserService;
 import vn.edu.hcmute.service.MailService;
@@ -80,6 +79,6 @@ public class VerifyServlet extends HttpServlet {
         if (error != null) {
             req.setAttribute("error", error);
         }
-        View.render(req, resp, "/views/auth/verify.jsp");
+        req.getRequestDispatcher("/views/auth/verify.jsp").forward(req, resp);
     }
 }

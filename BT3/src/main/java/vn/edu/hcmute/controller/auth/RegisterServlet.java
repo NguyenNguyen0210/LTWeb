@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import vn.edu.hcmute.util.View;
 import vn.edu.hcmute.service.IUserService;
 import vn.edu.hcmute.service.UserServiceImpl;
 import vn.edu.hcmute.util.Flash;
@@ -23,7 +22,7 @@ public class RegisterServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        View.render(req, resp, "/views/auth/register.jsp");
+        req.getRequestDispatcher("/views/auth/register.jsp").forward(req, resp);
     }
 
     @Override
@@ -49,7 +48,7 @@ public class RegisterServlet extends HttpServlet {
             req.setAttribute("error", e.getMessage());
             req.setAttribute("email", email);
             req.setAttribute("fullname", fullname);
-            View.render(req, resp, "/views/auth/register.jsp");
+            req.getRequestDispatcher("/views/auth/register.jsp").forward(req, resp);
         }
     }
 }

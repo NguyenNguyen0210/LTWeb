@@ -1,11 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="vi">
-<head><title>Video của tôi</title></head>
-<body>
+<c:set var="pageTitle" value="Video của tôi" />
+<%@ include file="/views/inc/head.jspf" %>
 
 <div class="card">
     <div class="card-head">
@@ -51,10 +48,10 @@
                                         <div class="poster poster-empty">▶</div>
                                     </c:when>
                                     <c:when test="${v.posterUrl}">
-                                        <img class="poster" src="${fn:escapeXml(v.poster)}" alt="${fn:escapeXml(v.title)}">
+                                        <img class="poster" src="${v.poster}" alt="${fn:escapeXml(v.title)}">
                                     </c:when>
                                     <c:otherwise>
-                                        <img class="poster" src="${ctx}/media?fname=${fn:escapeXml(v.poster)}"
+                                        <img class="poster" src="${ctx}/media?fname=${v.poster}"
                                              alt="${fn:escapeXml(v.title)}">
                                     </c:otherwise>
                                 </c:choose>
@@ -72,7 +69,7 @@
                                     <a class="btn btn-light btn-sm" href="${ctx}/video/edit?id=${v.videoId}">Sửa</a>
                                     <a class="btn btn-danger btn-sm"
                                        href="${ctx}/video/delete?id=${v.videoId}"
-                                       onclick="return confirm('Xóa video này?');">Xóa</a>
+                                       onclick="return confirm('Xóa video &quot;${fn:escapeXml(v.title)}&quot; ?');">Xóa</a>
                                 </div>
                             </div>
                         </article>
@@ -108,5 +105,4 @@
     </c:if>
 </div>
 
-</body>
-</html>
+<%@ include file="/views/inc/foot.jspf" %>

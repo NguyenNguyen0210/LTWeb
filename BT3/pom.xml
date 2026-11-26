@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>vn.edu.hcmute</groupId>
-    <artifactId>ltweb-bt3</artifactId>
+    <artifactId>ltweb-bt3-category-jpa</artifactId>
     <version>1.0.0</version>
     <packaging>war</packaging>
-    <name>LTWeb - BT3 - SiteMesh</name>
+    <name>LTWeb - BT3 - CRUD Category voi JPA (Hibernate 7)</name>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -18,18 +18,6 @@
     </properties>
 
     <dependencies>
-        <dependency>
-            <groupId>com.cloudinary</groupId>
-            <artifactId>cloudinary-http5</artifactId>
-            <version>2.6.0</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.sitemesh</groupId>
-            <artifactId>sitemesh-webfilter</artifactId>
-            <version>3.3.0</version>
-        </dependency>
-
         <!-- ===== Servlet / JSP : Tomcat 11 da co san -> chi can luc compile ===== -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
